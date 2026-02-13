@@ -10,6 +10,7 @@ async function  connectDb() {
 
         console.log("Connected to Database Successfully");
     } 
+    
     catch(e) 
     {
         console.log("Error connecting to Database", e);
