@@ -9,12 +9,13 @@ app.use(express.json());
 app.post("/notes", async (req, res) => {
 
     const data = req.body;
-    await noteModel.create({
+    const newNote = await noteModel.create({
         title: data.title,
         description: data.description,
     });
-    res.status(201).json({
-        message: "Note created successfully"
+    res.status(201).location(`/notes/${newNote._id}`).json({
+        message: "Note created successfully",
+        id: newNote._id
     });
 
 });
